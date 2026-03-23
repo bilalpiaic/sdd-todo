@@ -11,8 +11,10 @@ This guide covers deploying your FastAPI + Next.js Todo application to Vercel.
 ## 🎯 Deployment Strategy
 
 This project uses a **monorepo structure** with:
-- **Frontend**: Next.js app in `/frontend` directory
+- **Frontend**: Next.js app in `/frontend` directory (deployed as main site)
 - **Backend**: FastAPI app in `/backend` directory, exposed via `/api` serverless functions
+
+**Important**: You need to configure Vercel to deploy the frontend from the `frontend` directory and set up the backend API endpoint.
 
 ## 🚀 Option 1: Deploy via Vercel Dashboard (Recommended)
 
@@ -23,29 +25,40 @@ This project uses a **monorepo structure** with:
 3. Select your GitHub account and find `bilalpiaic/sdd-todo`
 4. Click **"Import"**
 
-### Step 2: Configure Project
+### Step 2: Configure Project Settings
 
-Vercel should auto-detect Next.js. Configure the following:
+**IMPORTANT - Configure these settings correctly:**
 
 **Framework Preset**: Next.js
 
-**Root Directory**: Leave empty (monorepo)
+**Root Directory**: `frontend` ⚠️ **Must be set to "frontend"**
 
 **Build & Output Settings**:
-- Build Command: `cd frontend && npm install && npm run build`
-- Output Directory: `frontend/.next`
-- Install Command: `cd frontend && npm install`
+- Build Command: `npm run build` (default)
+- Output Directory: `.next` (default)
+- Install Command: `npm install` (default)
 
-**Environment Variables**:
+**Environment Variables** (click "Add" for each):
 ```
 NEXT_PUBLIC_API_BASE_URL=/api
 ```
+
+⚠️ **Critical**: Make sure "Root Directory" is set to `frontend`, not left empty!
 
 ### Step 3: Deploy
 
 1. Click **"Deploy"**
 2. Wait for the build to complete (2-3 minutes)
 3. Your app will be live at `https://your-project.vercel.app`
+
+### Step 4: Verify Backend API
+
+After deployment, test the API:
+```bash
+curl https://your-project.vercel.app/api/todos/
+```
+
+If you get a 404 or error, see troubleshooting below.
 
 ## 🚀 Option 2: Deploy via CLI
 
@@ -187,10 +200,19 @@ Once deployed, Vercel automatically:
 
 ### API Not Working
 
-**Issue**: `/api/` routes return 404
+**Issue**: `/api/` routes return 404 or "Function Not Found"
 **Solution**: 
-- Check `api/index.py` exists
-- Verify `backend/requirements.txt` has fastapi and pydantic
+- Verify `api/index.py` exists in the repository root
+- Check `backend/requirements.txt` has fastapi and pydantic
+- **Important**: Set Root Directory to `frontend` in Vercel settings
+- The `vercel.json` at root handles API routing automatically
+- Redeploy after confirming settings
+
+**Issue**: API returns 500 error
+**Solution**:
+- Check Vercel function logs (Project → Functions → View Logs)
+- Ensure Python version is 3.12+ (specified in vercel.json)
+- Verify all imports work (api/index.py imports from backend/main.py)
 
 **Issue**: CORS errors
 **Solution**: The backend already handles Vercel domains automatically
