@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+.pytest_cache
+backend/uv.lock
+backend/.python-version
+verify_webapp.py
+frontend/fix*.py
+.git
+.github
+node_modules
+.next

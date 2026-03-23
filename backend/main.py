@@ -13,9 +13,24 @@ app = FastAPI(
 )
 
 
+# CORS configuration - allows both local development and Vercel production
+import os
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+# Add Vercel production domain if deployed
+vercel_url = os.getenv("VERCEL_URL")
+if vercel_url:
+    allowed_origins.extend([
+        f"https://{vercel_url}",
+        "https://*.vercel.app",
+    ])
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=allowed_origins if not vercel_url else ["*"],  # Allow all origins on Vercel for simplicity
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

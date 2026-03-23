@@ -279,7 +279,26 @@ NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
 
 ## 🚢 Production Deployment
 
-### Backend Deployment
+### Deploy to Vercel (Recommended)
+
+This project is optimized for Vercel deployment with both frontend and backend.
+
+**Quick Deploy:**
+1. Push your code to GitHub (already done ✅)
+2. Go to [vercel.com/new](https://vercel.com/new)
+3. Import your repository: `bilalpiaic/sdd-todo`
+4. Click Deploy!
+
+**📖 Detailed Instructions**: See [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) for complete deployment guide.
+
+**Live URLs after deployment:**
+- Frontend: `https://your-project.vercel.app`
+- Backend API: `https://your-project.vercel.app/api`
+- API Docs: `https://your-project.vercel.app/api/docs`
+
+### Other Deployment Options
+
+#### Backend Deployment
 
 ```bash
 cd backend
